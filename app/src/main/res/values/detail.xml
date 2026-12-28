@@ -1,0 +1,16 @@
+<resources>
+    <dimen name="detail_margin">@dimen/reading_margin</dimen>
+    <style name="SectionLayout">
+        <item name="android:orientation">vertical</item>
+    </style>
+    <style name="SectionCover">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_weight">0</item>
+        <item name="android:layout_height">@dimen/hero</item>
+        <item name="android:layout_marginEnd">0dp</item>
+    </style>
+    <style name="SectionBody">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_weight">0</item>
+    </style>
+</resources>
