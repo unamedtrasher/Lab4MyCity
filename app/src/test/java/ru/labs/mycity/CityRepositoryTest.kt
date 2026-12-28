@@ -51,4 +51,26 @@ class CityRepositoryTest {
             assertTrue(model.places(category.id).any { it.photo != null })
         }
     }
+
+    @Test
+    fun highlightsCoverEveryCategoryWithAPhoto() {
+        assertEquals("water", model.highlights.first().id)
+        assertEquals(model.categories, model.highlights.map { model.category(it) })
+        assertTrue(model.highlights.all { it.photo != null })
+    }
+
+    @Test
+    fun savedPlacesFollowCatalogOrderAndIgnoreUnknownIds() {
+        val places = model.saved(setOf("opera", "missing", "kirov", "arsenal"))
+        assertEquals(listOf("kirov", "arsenal", "opera"), places.map { it.id })
+        assertTrue(model.saved(emptySet()).isEmpty())
+    }
+
+    @Test
+    fun everyRecommendationHasDisplayResources() {
+        CityCatalog.places.forEach {
+            assertTrue(listOf(it.name, it.summary, it.description, it.address, it.source).all { id -> id != 0 })
+            assertTrue(model.category(it).icon != 0)
+        }
+    }
 }
