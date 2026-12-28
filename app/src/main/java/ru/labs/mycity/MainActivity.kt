@@ -1,39 +1,113 @@
 package ru.labs.mycity
 
 import android.os.Bundle
-import android.text.method.LinkMovementMethod
-import androidx.activity.viewModels
+import android.view.MenuItem
+import android.view.View
+import androidx.activity.addCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
+import androidx.drawerlayout.widget.DrawerLayout
+import androidx.navigation.NavController
+import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.ui.AppBarConfiguration
+import androidx.navigation.ui.NavigationUI
+import androidx.navigation.ui.setupWithNavController
 import ru.labs.mycity.databinding.ActivityMainBinding
-import ru.labs.mycity.databinding.CategorySummaryBinding
-import ru.labs.mycity.ui.CityViewModel
 
 class MainActivity : AppCompatActivity() {
-    private val model: CityViewModel by viewModels()
+    private lateinit var binding: ActivityMainBinding
+    private lateinit var nav: NavController
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)
-        val binding = ActivityMainBinding.inflate(layoutInflater)
+        binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
             val safe = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
             )
             view.setPadding(safe.left, safe.top, safe.right, safe.bottom)
-            insets
+            WindowInsetsCompat.CONSUMED
         }
-        binding.credit.movementMethod = LinkMovementMethod.getInstance()
-        binding.total.text = getString(R.string.total, model.categories.size, model.placeCount)
-        model.categories.forEach { category ->
-            val row = CategorySummaryBinding.inflate(layoutInflater, binding.categories, false)
-            row.name.setText(category.name)
-            row.name.setCompoundDrawablesRelativeWithIntrinsicBounds(category.icon, 0, 0, 0)
-            row.count.text = getString(R.string.count, model.places(category.id).size)
-            binding.categories.addView(row.root)
+        val host = supportFragmentManager.findFragmentById(R.id.nav_host) as NavHostFragment
+        nav = host.navController
+        configureNavigation()
+        configureDrawer(savedInstanceState?.getBoolean(DRAWER_OPEN) == true)
+    }
+
+    private fun configureNavigation() {
+        val roots = setOf(R.id.home, R.id.categories, R.id.favorites, R.id.settings, R.id.about)
+        val bar = AppBarConfiguration(roots, binding.drawer)
+        binding.toolbar.setupWithNavController(nav, bar)
+        binding.bottom.setupWithNavController(nav)
+        binding.bottom.setOnItemReselectedListener { item ->
+            if (item.itemId == R.id.catalog) nav.popBackStack(R.id.categories, false)
         }
+        val menuButton = binding.toolbar.menu.add(R.string.open_drawer)
+        menuButton.setIcon(R.drawable.ic_menu)
+        menuButton.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS)
+        menuButton.setOnMenuItemClickListener {
+            binding.drawer.openDrawer(binding.side)
+            true
+        }
+        nav.addOnDestinationChangedListener { _, destination, _ ->
+            val id = destination.id
+            menuButton.isVisible = id !in roots
+            binding.toolbar.setNavigationContentDescription(
+                if (id in roots) R.string.open_drawer else R.string.back
+            )
+            binding.bottom.isVisible = id != R.id.settings && id != R.id.about
+            binding.side.setCheckedItem(
+                if (id == R.id.categories || id == R.id.places || id == R.id.place) R.id.catalog else id
+            )
+        }
+    }
+
+    private fun configureDrawer(restoreOpen: Boolean) {
+        val closeDrawer = onBackPressedDispatcher.addCallback(this, enabled = false) {
+            binding.drawer.closeDrawer(binding.side)
+        }
+        binding.drawer.addDrawerListener(object : DrawerLayout.SimpleDrawerListener() {
+            override fun onDrawerOpened(drawerView: View) {
+                closeDrawer.isEnabled = true
+            }
+
+            override fun onDrawerClosed(drawerView: View) {
+                closeDrawer.isEnabled = false
+            }
+        })
+        binding.side.setNavigationItemSelectedListener { item ->
+            val handled = if (item.itemId == R.id.catalog) {
+                openCatalog()
+                true
+            } else {
+                nav.currentDestination?.id == item.itemId ||
+                    NavigationUI.onNavDestinationSelected(item, nav)
+            }
+            if (handled) binding.drawer.closeDrawer(binding.side)
+            handled
+        }
+        if (restoreOpen) {
+            binding.drawer.openDrawer(binding.side, false)
+            closeDrawer.isEnabled = true
+        }
+    }
+
+    fun openCatalog() {
+        NavigationUI.onNavDestinationSelected(binding.bottom.menu.findItem(R.id.catalog), nav)
+        if (nav.currentDestination?.id != R.id.categories) nav.popBackStack(R.id.categories, false)
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putBoolean(DRAWER_OPEN, binding.drawer.isDrawerOpen(binding.side))
+        super.onSaveInstanceState(outState)
+    }
+
+    private companion object {
+        const val DRAWER_OPEN = "drawer_open"
     }
 }

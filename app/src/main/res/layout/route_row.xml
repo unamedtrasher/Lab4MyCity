@@ -1,7 +1,12 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:minHeight="@dimen/row_height"
+    android:minHeight="@dimen/list_item_height"
+    android:clickable="true"
+    android:focusable="true"
+    android:background="?attr/selectableItemBackground"
+    android:paddingTop="@dimen/small"
+    android:paddingBottom="@dimen/small"
     android:gravity="center_vertical">
     <TextView
         android:id="@+id/name"
@@ -11,13 +16,11 @@
         android:drawablePadding="@dimen/space"
         android:gravity="center_vertical"
         android:textColor="@color/ink"
-        android:textSize="@dimen/body"/>
-    <TextView
-        android:id="@+id/count"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:textSize="@dimen/body" />
+    <ImageView
+        android:layout_width="@dimen/icon_size"
+        android:layout_height="@dimen/icon_size"
         android:layout_marginStart="@dimen/small"
-        android:textColor="@color/pine"
-        android:textSize="@dimen/body"
-        android:textStyle="bold"/>
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_chevron" />
 </LinearLayout>

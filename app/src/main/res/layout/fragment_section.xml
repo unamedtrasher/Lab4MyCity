@@ -1,0 +1,63 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/section_scroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/edge">
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/cover"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/cover_height"
+            android:contentDescription="@string/pond_description"
+            android:scaleType="centerCrop"
+            android:src="@drawable/photo_pond"
+            android:visibility="gone"
+            app:shapeAppearanceOverlay="@style/RoundedCover" />
+        <TextView
+            android:id="@+id/credit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/small"
+            android:layout_marginBottom="@dimen/edge"
+            android:text="@string/photo_credit"
+            android:textColorLink="@color/pine"
+            android:textSize="@dimen/caption"
+            android:visibility="gone" />
+        <TextView
+            android:id="@+id/heading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/ink"
+            android:textSize="@dimen/subtitle"
+            android:textStyle="bold"
+            android:visibility="gone" />
+        <TextView
+            android:id="@+id/summary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/small"
+            android:layout_marginBottom="@dimen/space"
+            android:textColor="@color/muted"
+            android:textSize="@dimen/body"
+            android:lineSpacingExtra="@dimen/small"
+            android:visibility="gone" />
+        <LinearLayout
+            android:id="@+id/entries"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+        <Button
+            android:id="@+id/view_categories"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/navigation_height"
+            android:layout_marginTop="@dimen/space"
+            android:text="@string/view_categories"
+            android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>

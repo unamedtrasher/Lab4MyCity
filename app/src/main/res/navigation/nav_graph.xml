@@ -1,0 +1,45 @@
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/home">
+    <fragment
+        android:id="@+id/home"
+        android:name="ru.labs.mycity.ui.HomeFragment"
+        android:label="@string/app_name" />
+    <navigation
+        android:id="@+id/catalog"
+        app:startDestination="@id/categories">
+        <fragment
+            android:id="@+id/categories"
+            android:name="ru.labs.mycity.ui.CategoriesFragment"
+            android:label="@string/categories">
+            <action android:id="@+id/showPlaces" app:destination="@id/places" />
+        </fragment>
+        <fragment
+            android:id="@+id/places"
+            android:name="ru.labs.mycity.ui.PlacesFragment"
+            android:label="@string/places">
+            <argument android:name="categoryId" app:argType="string" />
+            <action android:id="@+id/showPlace" app:destination="@id/place" />
+        </fragment>
+        <fragment
+            android:id="@+id/place"
+            android:name="ru.labs.mycity.ui.PlaceFragment"
+            android:label="@string/place">
+            <argument android:name="categoryId" app:argType="string" />
+            <argument android:name="placeId" app:argType="string" />
+        </fragment>
+    </navigation>
+    <fragment
+        android:id="@+id/favorites"
+        android:name="ru.labs.mycity.ui.FavoritesFragment"
+        android:label="@string/favorites" />
+    <fragment
+        android:id="@+id/settings"
+        android:name="ru.labs.mycity.ui.SettingsFragment"
+        android:label="@string/settings" />
+    <fragment
+        android:id="@+id/about"
+        android:name="ru.labs.mycity.ui.AboutFragment"
+        android:label="@string/about" />
+</navigation>

@@ -1,49 +1,48 @@
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/screen"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:clipToPadding="false">
-    <LinearLayout
+    android:layout_height="match_parent">
+    <androidx.drawerlayout.widget.DrawerLayout
+        android:id="@+id/drawer"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="@dimen/edge">
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/app_name"
-            android:textColor="@color/ink"
-            android:textSize="@dimen/title"
-            android:textStyle="bold"/>
-        <TextView
-            android:id="@+id/total"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/small"
-            android:textColor="@color/muted"
-            android:textSize="@dimen/body"/>
-        <com.google.android.material.imageview.ShapeableImageView
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/cover_height"
-            android:layout_marginTop="@dimen/space"
-            android:contentDescription="@string/pond_description"
-            android:scaleType="centerCrop"
-            android:src="@drawable/photo_pond"
-            app:shapeAppearanceOverlay="@style/RoundedCover"/>
-        <TextView
-            android:id="@+id/credit"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/small"
-            android:text="@string/photo_credit"
-            android:textColorLink="@color/pine"
-            android:textSize="@dimen/caption"/>
+        android:layout_height="match_parent">
         <LinearLayout
-            android:id="@+id/categories"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space"
-            android:orientation="vertical"/>
-    </LinearLayout>
-</ScrollView>
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+            <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/navigation_height"
+                app:titleTextColor="@color/ink"
+                app:navigationIconTint="@color/ink" />
+            <androidx.fragment.app.FragmentContainerView
+                android:id="@+id/nav_host"
+                android:name="androidx.navigation.fragment.NavHostFragment"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/zero"
+                android:layout_weight="1"
+                app:defaultNavHost="true"
+                app:navGraph="@navigation/nav_graph" />
+            <com.google.android.material.bottomnavigation.BottomNavigationView
+                android:id="@+id/bottom"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/paper"
+                app:itemIconTint="@color/nav_tint"
+                app:itemTextColor="@color/nav_tint"
+                app:labelVisibilityMode="labeled"
+                app:menu="@menu/bottom" />
+        </LinearLayout>
+        <com.google.android.material.navigation.NavigationView
+            android:id="@+id/side"
+            android:layout_width="@dimen/drawer_width"
+            android:layout_height="match_parent"
+            android:layout_gravity="start"
+            android:background="@color/paper"
+            app:headerLayout="@layout/drawer_header"
+            app:itemTextColor="@color/nav_tint"
+            app:itemIconTint="@color/nav_tint"
+            app:menu="@menu/drawer" />
+    </androidx.drawerlayout.widget.DrawerLayout>
+</FrameLayout>
