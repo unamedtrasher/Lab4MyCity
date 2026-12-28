@@ -5,4 +5,5 @@
     <color name="amber">#F2A856</color>
     <color name="paper">#FCFBF6</color>
     <color name="muted">#516660</color>
+    <bool name="light_icons_background">true</bool>
 </resources>

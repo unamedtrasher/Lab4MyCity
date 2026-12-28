@@ -4,6 +4,9 @@ import android.os.Bundle
 import android.view.MenuItem
 import android.view.View
 import androidx.activity.addCallback
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
+import ru.labs.mycity.data.UserPreferences
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
@@ -22,7 +25,11 @@ class MainActivity : AppCompatActivity() {
     private lateinit var nav: NavController
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        applyTheme(UserPreferences(applicationContext).night)
         super.onCreate(savedInstanceState)
+        if (AppCompatDelegate.getApplicationLocales().isEmpty) {
+            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("ru"))
+        }
         WindowCompat.setDecorFitsSystemWindows(window, false)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -39,13 +46,22 @@ class MainActivity : AppCompatActivity() {
         configureDrawer(savedInstanceState?.getBoolean(DRAWER_OPEN) == true)
     }
 
+    fun applyTheme(dark: Boolean) {
+        delegate.localNightMode = if (dark) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
+    }
+
     private fun configureNavigation() {
         val roots = setOf(R.id.home, R.id.categories, R.id.favorites, R.id.settings, R.id.about)
         val bar = AppBarConfiguration(roots, binding.drawer)
         binding.toolbar.setupWithNavController(nav, bar)
         binding.bottom.setupWithNavController(nav)
         binding.bottom.setOnItemReselectedListener { item ->
-            if (item.itemId == R.id.catalog) nav.popBackStack(R.id.categories, false)
+            val target = when (item.itemId) {
+                R.id.catalog -> R.id.categories
+                R.id.favoritesTab -> R.id.favorites
+                else -> R.id.home
+            }
+            if (nav.currentDestination?.id != target) nav.popBackStack(target, false)
         }
         val menuButton = binding.toolbar.menu.add(R.string.open_drawer)
         menuButton.setIcon(R.drawable.ic_menu)
@@ -62,7 +78,7 @@ class MainActivity : AppCompatActivity() {
             )
             binding.bottom.isVisible = id != R.id.settings && id != R.id.about
             binding.side.setCheckedItem(
-                if (id == R.id.categories || id == R.id.places || id == R.id.place) R.id.catalog else id
+                destination.parent?.id?.takeIf { it != R.id.nav_graph } ?: id
             )
         }
     }

@@ -1,0 +1,5 @@
+<resources>
+    <dimen name="reading_margin">150dp</dimen>
+    <dimen name="hero">300dp</dimen>
+    <integer name="columns">3</integer>
+</resources>

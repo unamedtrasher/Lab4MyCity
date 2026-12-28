@@ -4,5 +4,10 @@
     <string name="source_national_museum" translatable="false">https://nmur.ru/about</string>
     <string name="source_kirov_park" translatable="false">https://www.parkiizhevska.ru/parkkirova</string>
     <string name="source_food_guide" translatable="false">https://visitudmurtia.org/articles/top-10-mest-gde-mozhno-poprobovat-udmurtskuyu-kukhnyu/</string>
-    <string name="photo_credit" translatable="false"><a href="https://commons.wikimedia.org/wiki/File:Izhevsk_Reservoir.jpg">Vyacheslav Bukharov</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></string>
+    <string name="credit_pond" translatable="false"><a href="https://commons.wikimedia.org/wiki/File:Izhevsk_Reservoir.jpg">Vyacheslav Bukharov</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></string>
+    <string name="credit_church" translatable="false"><a href="https://commons.wikimedia.org/wiki/File:Saint_Michael_the_Archangel_Church_(Izhevsk)-9.jpg">Vyacheslav Bukharov</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></string>
+    <string name="credit_park" translatable="false"><a href="https://commons.wikimedia.org/wiki/File:Park_Kirova_(Izhevsk).jpg">Vyacheslav Bukharov</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></string>
+    <string name="credit_ars" translatable="false"><a href="https://commons.wikimedia.org/wiki/File:Izhevsk_Arsenal-12.jpg">Vyacheslav Bukharov</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></string>
+    <string name="credit_food" translatable="false"><a href="https://commons.wikimedia.org/wiki/File:Perepechi.jpg">Off-shell</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></string>
+    <string name="credit_theatre" translatable="false"><a href="https://commons.wikimedia.org/wiki/File:Udmurt_Opera_and_Ballet_Theatre_(August_2026).jpg">Vyacheslav Bukharov</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></string>
 </resources>

@@ -8,8 +8,7 @@
     <string name="place">О месте</string>
     <string name="view_categories">Все категории</string>
     <string name="choose">Куда сходить</string>
-    <string name="favorites_intro">Здесь появятся сохранённые места. Пока можно посмотреть все категории.</string>
-    <string name="settings_intro">Сейчас доступны светлая тема и русский язык. Выбор темы и языка появится в следующей версии.</string>
+    <string name="favorites_intro">Откройте место и нажмите «В избранное». Оно появится здесь.</string>
     <string name="about_intro">Путеводитель по Ижевску</string>
     <string name="about_body">В пяти разделах собраны места для прогулок, музеи, кафе и развлечения. Каталог работает без интернета. Перед поездкой уточните часы работы у площадки.</string>
     <string name="unavailable">Место не найдено</string>

@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Discover Izhevsk</string>
+    <string name="total">%1$d categories, %2$d places</string>
+    <string name="pond_description">Evening view of Izhevsk Pond</string>
+    <string name="near_water">By the water</string>
+    <string name="night">Dark theme</string>
+    <string name="language">App language</string>
+    <string name="source">Information source ↗</string>
+    <string name="add_saved">Add to favorites</string>
+    <string name="remove_saved">Remove from favorites</string>
+    <string name="photos">Photos and licenses</string>
+    <string name="no_browser">Install a browser to open this link</string>
+</resources>

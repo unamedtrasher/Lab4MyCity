@@ -9,4 +9,11 @@
     <dimen name="body">16sp</dimen>
     <dimen name="caption">13sp</dimen>
     <dimen name="zero">0dp</dimen>
+    <dimen name="thumb">58dp</dimen>
+    <dimen name="tile">100dp</dimen>
+    <dimen name="gutter">4dp</dimen>
+    <dimen name="hero">200dp</dimen>
+    <dimen name="reading_margin">20dp</dimen>
+    <integer name="columns">1</integer>
+    <integer name="tiles">2</integer>
 </resources>

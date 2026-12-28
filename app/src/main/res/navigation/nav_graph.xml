@@ -1,11 +1,22 @@
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/home">
-    <fragment
-        android:id="@+id/home"
-        android:name="ru.labs.mycity.ui.HomeFragment"
-        android:label="@string/app_name" />
+    app:startDestination="@id/homeTab">
+    <navigation android:id="@+id/homeTab" app:startDestination="@id/home">
+        <fragment
+            android:id="@+id/home"
+            android:name="ru.labs.mycity.ui.HomeFragment"
+            android:label="@string/app_name">
+            <action android:id="@+id/openFeatured" app:destination="@id/featuredPlace" />
+        </fragment>
+        <fragment
+            android:id="@+id/featuredPlace"
+            android:name="ru.labs.mycity.ui.PlaceFragment"
+            android:label="@string/place">
+            <argument android:name="categoryId" app:argType="string" />
+            <argument android:name="placeId" app:argType="string" />
+        </fragment>
+    </navigation>
     <navigation
         android:id="@+id/catalog"
         app:startDestination="@id/categories">
@@ -30,10 +41,21 @@
             <argument android:name="placeId" app:argType="string" />
         </fragment>
     </navigation>
-    <fragment
-        android:id="@+id/favorites"
-        android:name="ru.labs.mycity.ui.FavoritesFragment"
-        android:label="@string/favorites" />
+    <navigation android:id="@+id/favoritesTab" app:startDestination="@id/favorites">
+        <fragment
+            android:id="@+id/favorites"
+            android:name="ru.labs.mycity.ui.FavoritesFragment"
+            android:label="@string/favorites">
+            <action android:id="@+id/openSaved" app:destination="@id/savedPlace" />
+        </fragment>
+        <fragment
+            android:id="@+id/savedPlace"
+            android:name="ru.labs.mycity.ui.PlaceFragment"
+            android:label="@string/place">
+            <argument android:name="categoryId" app:argType="string" />
+            <argument android:name="placeId" app:argType="string" />
+        </fragment>
+    </navigation>
     <fragment
         android:id="@+id/settings"
         android:name="ru.labs.mycity.ui.SettingsFragment"
