@@ -6,10 +6,10 @@ import androidx.annotation.StringRes
 data class Place(
     val id: String,
     val categoryId: String,
-    @StringRes val name: Int,
-    @StringRes val address: Int,
-    @StringRes val summary: Int,
-    @StringRes val description: Int,
-    @StringRes val source: Int,
-    @DrawableRes val photo: Int? = null
+    @param:StringRes val name: Int,
+    @param:StringRes val address: Int,
+    @param:StringRes val summary: Int,
+    @param:StringRes val description: Int,
+    @param:StringRes val source: Int,
+    @param:DrawableRes val photo: Int? = null
 )

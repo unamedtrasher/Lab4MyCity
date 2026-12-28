@@ -5,7 +5,7 @@ import androidx.annotation.StringRes
 
 data class Category(
     val id: String,
-    @StringRes val name: Int,
-    @DrawableRes val icon: Int,
-    @DrawableRes val cover: Int
+    @param:StringRes val name: Int,
+    @param:DrawableRes val icon: Int,
+    @param:DrawableRes val cover: Int
 )

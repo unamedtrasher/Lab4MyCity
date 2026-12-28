@@ -1,8 +1,8 @@
 <resources>
-    <string name="source_m" translatable="false">https://visitudmurtia.org/news/chto-posmotret-v-izhevske/</string>
-    <string name="source_g" translatable="false">https://www.visitudmurtia.org/news/sovremennye-obshchestvennye-prostranstva-udmurtii/</string>
-    <string name="source_nm" translatable="false">https://nmur.ru/about</string>
-    <string name="source_ki" translatable="false">https://www.parkiizhevska.ru/parkkirova</string>
-    <string name="source_f" translatable="false">https://visitudmurtia.org/articles/top-10-mest-gde-mozhno-poprobovat-udmurtskuyu-kukhnyu/</string>
+    <string name="source_city_guide" translatable="false">https://visitudmurtia.org/news/chto-posmotret-v-izhevske/</string>
+    <string name="source_public_spaces" translatable="false">https://www.visitudmurtia.org/news/sovremennye-obshchestvennye-prostranstva-udmurtii/</string>
+    <string name="source_national_museum" translatable="false">https://nmur.ru/about</string>
+    <string name="source_kirov_park" translatable="false">https://www.parkiizhevska.ru/parkkirova</string>
+    <string name="source_food_guide" translatable="false">https://visitudmurtia.org/articles/top-10-mest-gde-mozhno-poprobovat-udmurtskuyu-kukhnyu/</string>
     <string name="photo_credit" translatable="false"><a href="https://commons.wikimedia.org/wiki/File:Izhevsk_Reservoir.jpg">Vyacheslav Bukharov</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></string>
 </resources>
