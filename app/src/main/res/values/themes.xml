@@ -1,0 +1,43 @@
+<resources>
+    <style name="Theme.MyCity" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/pine</item>
+        <item name="colorOnPrimary">@color/paper</item>
+        <item name="colorPrimaryContainer">@color/mint</item>
+        <item name="colorSecondary">@color/amber</item>
+        <item name="colorSecondaryContainer">@color/mint</item>
+        <item name="colorOnSecondaryContainer">@color/pine</item>
+        <item name="colorOnSecondary">@color/ink</item>
+        <item name="colorSurface">@color/paper</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:windowLightStatusBar">@bool/light_icons_background</item>
+        <item name="android:windowLightNavigationBar">@bool/light_icons_background</item>
+        <item name="android:navigationBarColor">@color/paper</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+    </style>
+    <style name="RoundedCover">
+        <item name="cornerSize">@dimen/edge</item>
+    </style>
+    <style name="Thumbnail">
+        <item name="cornerSize">@dimen/space</item>
+    </style>
+    <style name="CityText" parent="Widget.AppCompat.TextView">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">@dimen/body</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textColorLink">@color/pine</item>
+    </style>
+    <style name="CityText.Caption">
+        <item name="android:textSize">@dimen/caption</item>
+        <item name="android:textColor">@color/muted</item>
+        <item name="android:layout_marginTop">@dimen/small</item>
+    </style>
+    <style name="CityText.Tag">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:textSize">@dimen/caption</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/pine</item>
+        <item name="android:background">@drawable/pill</item>
+    </style>
+</resources>

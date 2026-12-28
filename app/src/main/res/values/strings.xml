@@ -1,1 +1,15 @@
-<resources><string name="app_name">Открой Ижевск</string></resources>
+<resources>
+    <string name="app_name">Открой Ижевск</string>
+    <string name="total">Категорий — %1$d, мест — %2$d</string>
+    <string name="pond_description">Вечерний вид на Ижевский пруд</string>
+    <string name="near_water">У воды</string>
+    <string name="night">Тёмная тема</string>
+    <string name="language">Язык приложения</string>
+    <string name="russian" translatable="false">Русский</string>
+    <string name="english" translatable="false">English</string>
+    <string name="source">Источник сведений ↗</string>
+    <string name="add_saved">В избранное</string>
+    <string name="remove_saved">Убрать из избранного</string>
+    <string name="photos">Фотографии и лицензии</string>
+    <string name="no_browser">Установите браузер для открытия ссылки</string>
+</resources>

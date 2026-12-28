@@ -1,0 +1,8 @@
+<resources>
+    <color name="ink">#EDF6F1</color>
+    <color name="pine">#8CDCC3</color>
+    <color name="mint">#21483E</color>
+    <color name="paper">#10221F</color>
+    <color name="muted">#B7CEC5</color>
+    <bool name="light_icons_background">false</bool>
+</resources>

@@ -1,0 +1,22 @@
+<resources>
+    <string name="home">Главная</string>
+    <string name="categories">Категории</string>
+    <string name="favorites">Избранное</string>
+    <string name="settings">Настройки</string>
+    <string name="about">О приложении</string>
+    <string name="places">Места</string>
+    <string name="place">О месте</string>
+    <string name="view_categories">Все категории</string>
+    <string name="choose">Куда сходить</string>
+    <string name="favorites_intro">Откройте место и нажмите «В избранное». Оно появится здесь.</string>
+    <string name="about_intro">Путеводитель по Ижевску</string>
+    <string name="about_body">В пяти разделах собраны места для прогулок, музеи, кафе и развлечения. Каталог работает без интернета. Перед поездкой уточните часы работы у площадки.</string>
+    <string name="unavailable">Место не найдено</string>
+    <string name="drawer_description">Путеводитель по городу</string>
+    <string name="open_drawer">Открыть меню</string>
+    <string name="back">Назад</string>
+    <dimen name="navigation_height">56dp</dimen>
+    <dimen name="drawer_width">300dp</dimen>
+    <dimen name="subtitle">21sp</dimen>
+    <dimen name="list_item_height">64dp</dimen>
+</resources>
