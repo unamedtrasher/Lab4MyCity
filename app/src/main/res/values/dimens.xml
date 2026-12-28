@@ -1,0 +1,12 @@
+<resources>
+    <dimen name="edge">20dp</dimen>
+    <dimen name="space">12dp</dimen>
+    <dimen name="small">6dp</dimen>
+    <dimen name="icon_size">24dp</dimen>
+    <dimen name="row_height">52dp</dimen>
+    <dimen name="cover_height">170dp</dimen>
+    <dimen name="title">27sp</dimen>
+    <dimen name="body">16sp</dimen>
+    <dimen name="caption">13sp</dimen>
+    <dimen name="zero">0dp</dimen>
+</resources>
